@@ -38,7 +38,7 @@ const VERIFICATION_TONE: Record<Verification, BadgeTone> = {
 
 const FIT_MARK: Record<Fit, { glyph: string; className: string }> = {
   match: { glyph: '✓', className: 'bg-success text-success-foreground' },
-  mismatch: { glyph: '✗', className: 'bg-destructive/70 text-white' },
+  mismatch: { glyph: '✗', className: 'bg-destructive text-white dark:bg-destructive/70' },
   unknown: { glyph: '?', className: 'border border-border text-muted-foreground' },
 };
 

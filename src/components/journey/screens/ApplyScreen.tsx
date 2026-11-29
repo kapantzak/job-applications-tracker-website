@@ -58,7 +58,7 @@ export function ApplyScreen({ progress }: ScreenProps) {
         badge={
           <Reveal t={cue} x={-8} pop className="flex">
             {/* A story cue, not app UI: the info badge's colours, a size up so it reads on phones. */}
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-status-applied/15 px-3 py-1 text-[15px] leading-5 font-semibold whitespace-nowrap text-status-offer">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-status-applied/15 px-3 py-1 text-[15px] leading-5 font-semibold whitespace-nowrap text-status-interview dark:text-status-offer">
               <CalendarClockIcon className="size-4" />
               {applyTimeCue}
             </span>
@@ -127,7 +127,7 @@ function ListRow({
 
 function SelectFace({ children }: { children: ReactNode }) {
   return (
-    <span className="flex h-9 w-[140px] items-center justify-between rounded-md border border-input bg-input/30 px-3 text-[14px]">
+    <span className="flex h-9 w-[140px] items-center justify-between rounded-md border border-input bg-background px-3 text-[14px] dark:bg-input/30">
       {children}
       <ChevronDownIcon className="size-4 text-muted-foreground" />
     </span>
@@ -181,7 +181,7 @@ function PickedRow({ progress }: { progress: MotionValue<number> }) {
   return (
     <motion.div className="absolute inset-x-0 top-0 z-10" style={{ height: ROW_HEIGHT, y, scale }}>
       <motion.div
-        className="pointer-events-none absolute -inset-px rounded-xl border border-border shadow-[0_18px_40px_-10px_rgb(0_0_0/0.7)]"
+        className="pointer-events-none absolute -inset-px rounded-xl border border-border shadow-[0_18px_40px_-12px_rgb(0_0_0/0.28),0_4px_10px_-4px_rgb(0_0_0/0.12)] dark:shadow-[0_18px_40px_-10px_rgb(0_0_0/0.7)]"
         style={{ opacity: lift, visibility: liftVisibility }}
       />
       <motion.div

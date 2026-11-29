@@ -11,15 +11,15 @@
   * { box-sizing: border-box; margin: 0; }
   body {
     width: 1200px; height: 630px; overflow: hidden;
-    background-color: oklch(0.15 0.02 293); color: oklch(0.985 0 0);
+    background-color: oklch(0.985 0.006 293); color: oklch(0.17 0.02 293);
     font-family: 'Manrope', sans-serif;
     padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between;
     border-top: 10px solid #7c3aed;
-    /* The site hero's band and grid (src/components/Hero.astro), full-bleed. */
+    /* The site hero's band and grid (src/components/Hero.astro, light theme), full-bleed. */
     background-image:
-      linear-gradient(to right, oklch(1 0 0 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, oklch(1 0 0 / 0.06) 1px, transparent 1px),
-      linear-gradient(160deg, oklch(0.22 0.08 270), oklch(0.28 0.13 293) 35%, oklch(0.26 0.12 315) 65%, oklch(0.21 0.07 335));
+      linear-gradient(to right, oklch(0.541 0.281 293 / 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.541 0.281 293 / 0.1) 1px, transparent 1px),
+      linear-gradient(160deg, oklch(0.94 0.05 270), oklch(0.89 0.09 293) 35%, oklch(0.9 0.08 315) 65%, oklch(0.94 0.05 335));
     background-size: 48px 48px, 48px 48px, 100% 100%;
   }
   .brand { display: flex; align-items: center; gap: 18px; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
@@ -28,10 +28,10 @@
   .cmd {
     align-self: flex-start; display: flex; gap: 16px; align-items: center;
     font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 34px;
-    background: oklch(0.26 0.03 293); border: 2px solid oklch(1 0 0 / 10%);
+    background: oklch(0.955 0.015 293); border: 2px solid oklch(0.91 0.02 293);
     border-radius: 16px; padding: 20px 32px;
   }
-  .cmd span { color: oklch(0.72 0.03 293); }
+  .cmd span { color: oklch(0.52 0.03 293); }
 </style>
 </head>
 <body>

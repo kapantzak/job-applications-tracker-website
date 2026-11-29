@@ -1,10 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// The site is dark only; both OS settings run to prove a light OS setting changes nothing.
-
 for (const scheme of ['light', 'dark'] as const) {
-  test(`no axe violations with the OS in ${scheme} mode`, async ({ page }) => {
+  test(`no axe violations in ${scheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
@@ -15,7 +13,7 @@ for (const scheme of ['light', 'dark'] as const) {
 }
 
 for (const scheme of ['light', 'dark'] as const) {
-  test(`no axe violations at 390px after the journey hydrates with the OS in ${scheme} mode`, async ({ page }) => {
+  test(`no axe violations at 390px after the journey hydrates in ${scheme} mode`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto('/');

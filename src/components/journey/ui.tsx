@@ -71,8 +71,8 @@ const BADGE_TONES: Record<BadgeTone, string> = {
   success: 'bg-success text-success-foreground',
   warning: 'bg-warning text-warning-foreground',
   muted: 'bg-secondary text-secondary-foreground',
-  destructive: 'bg-destructive/60 text-white',
-  info: 'bg-status-applied/15 text-status-offer',
+  destructive: 'bg-destructive text-white dark:bg-destructive/60',
+  info: 'bg-status-applied/15 text-status-interview dark:text-status-offer',
   primary: 'bg-primary text-primary-foreground',
 };
 
@@ -104,7 +104,7 @@ export type ButtonVariant = 'primary' | 'outline';
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary: 'bg-primary text-primary-foreground shadow-sm',
-  outline: 'border border-input bg-input/30 shadow-xs',
+  outline: 'border border-border bg-background shadow-xs dark:border-input dark:bg-input/30',
 };
 
 interface MockButtonProps {
@@ -172,7 +172,7 @@ export function MockPointer() {
   return <MousePointer2 className="size-6 fill-foreground stroke-background" strokeWidth={1.5} />;
 }
 
-const TOOL = 'flex shrink-0 items-center gap-2 rounded-md border border-input bg-input/30 text-[14px]';
+const TOOL = 'flex shrink-0 items-center gap-2 rounded-md border text-[14px] dark:bg-input/30';
 
 /**
  * The app's table toolbar (TableToolbar and ColumnsMenu, v0.6.0): search, the Filters button and,
@@ -191,16 +191,16 @@ export function MockTableToolbar({
   const tool = `${TOOL} ${compact ? 'h-8' : 'h-9'}`;
   return (
     <div className={twMerge('flex items-center gap-2', className)}>
-      <div className={`${tool} w-[220px] px-3 text-muted-foreground`}>
+      <div className={`${tool} w-[220px] border-input bg-background px-3 text-muted-foreground`}>
         <SearchIcon className="size-4" />
         Search…
       </div>
-      <div className={`${tool} px-3 font-medium shadow-xs`}>
+      <div className={`${tool} border-border bg-background px-3 font-medium shadow-xs`}>
         <ListFilterIcon className="size-4" />
         Filters
       </div>
       {columns && (
-        <div className={`${tool} ml-auto px-3 font-medium shadow-xs`}>
+        <div className={`${tool} ml-auto border-border bg-background px-3 font-medium shadow-xs`}>
           <Columns3Icon className="size-4" />
           Columns
         </div>

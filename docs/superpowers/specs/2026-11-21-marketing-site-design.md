@@ -72,7 +72,7 @@ For this visitor, the pitch is **"no agent setup"** (decision 11). It is not "ze
 2. Scroll-driven on desktop, autoplay with tabs on narrow screens; motion is disabled for visitors whose system is set to reduce motion.
 3. Single landing page; documentation lives in the GitHub README.
 4. Include the real demo video (`docs/video/demo.mp4`, 2.1 MB, plus `demo-poster.png`, 80 KB), copied into this repo and lazy-loaded.
-5. ~~Light and dark themes, following the system setting.~~ Replaced by decision 42: dark only.
+5. Light and dark themes, following the system setting.
 6. Astro, with a React island for the journey.
 7. Motion for animation.
 8. Vercel GitHub integration: `main` deploys to production, PRs get preview URLs.
@@ -134,13 +134,6 @@ For this visitor, the pitch is **"no agent setup"** (decision 11). It is not "ze
 40. Step 5 line: "The Dashboard counts what is in progress, shows how far applications get and where they stopped, and lists what needs your attention. Filter it like your applications, and click a number or a branch to see the applications behind it."
 41. The Dashboard mock's toolbar uses the app's 32 px control height and the gaps below it and below the tiles shrink to 12 px, so the "Needs attention" title stays in view (decision 27). Jobs and Applications keep the mock's 36 px controls.
 
-### Dark theme only (2026-11-29)
-
-42. The site has one theme, the existing dark one; it no longer follows the OS setting. This replaces decision 5 and the Theme line under Global Constraints. The social preview image (`public/og.png`) and marketing covers 1–4 switch to the dark hero look too; the logo (`#7c3aed` square) stays as it is.
-43. Implementation: the light palette, the light hero band and the `prefers-color-scheme` switch are deleted, not hidden. Dark values become the only token values in `:root` and `.app-theme`, `dark:` utilities fold into their base classes, and the page declares `color-scheme: dark`. A theme toggle stays out of scope (violet theme spec); the light values remain in git history.
-44. Ships in PR #5 together with the v0.6.0 update.
-45. The demo video and poster stay as the app recorded them (light theme); a dark recording would be an app-repo change.
-
 ## Page structure
 
 ```
@@ -194,7 +187,7 @@ Behaviour:
 - **SEO:** title, meta description, Open Graph/Twitter image (a static image designed for the site), and a favicon derived from the app's `LogoMark`.
   - Absolute URLs (canonical, OG image) come from a single `site` setting in the Astro config.
   - Until the production address is known, that setting is read from Vercel's production-URL environment variable (builder's call).
-- **Theme:** dark only (decision 42); no manual toggle.
+- **Theme:** follows `prefers-color-scheme`; no manual toggle (not requested).
 - **Video:** `<video>` with `controls`, `muted`, `playsinline` and `preload="none"`, with the poster shown first.
 - **Quality bar (targets, not guarantees):** mobile Lighthouse performance ≥ 90 and accessibility ≥ 95; no layout shift from the journey or the fonts.
 - **Vercel setup:** see decision 12. The CLI is logged in to the team "kapantzak's projects".

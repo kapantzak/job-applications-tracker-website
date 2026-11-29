@@ -357,7 +357,7 @@ function StageLabels({ shape: s, reach }: { shape: StageShape; reach: MotionValu
               y={round(e.capY + e.h / 2 + 5)}
               fontSize={14}
               fontWeight={offer ? 700 : undefined}
-              // The offer colour is the lightest step of the ramp, so it stays readable on the dark card.
+              // The offer colour is light in dark mode and dark in light mode, so it stays readable.
               style={{ fill: offer ? STAGE_COLOR.offer : 'currentColor' }}
             >
               {exitLabel(s, e)}
