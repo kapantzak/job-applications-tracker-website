@@ -13,7 +13,7 @@
  * - Animate transform and opacity; colours only through `color-mix` templates when unavoidable.
  * - The mock is `aria-hidden`: render buttons and inputs as plain elements, never focusable ones.
  */
-import { MousePointer2 } from 'lucide-react';
+import { Columns3Icon, ListFilterIcon, MousePointer2, SearchIcon } from 'lucide-react';
 import { backOut, cubicBezier, motion, useTransform, type MotionValue } from 'motion/react';
 import type { CSSProperties, ReactNode } from 'react';
 import { twMerge } from 'tailwind-merge';
@@ -170,6 +170,43 @@ function PressedButton({ press, ...face }: MockButtonProps & { press: MotionValu
 /** The mouse pointer used wherever the mock "clicks" or "drags". */
 export function MockPointer() {
   return <MousePointer2 className="size-6 fill-foreground stroke-background" strokeWidth={1.5} />;
+}
+
+const TOOL = 'flex shrink-0 items-center gap-2 rounded-md border text-[14px] dark:bg-input/30';
+
+/**
+ * The app's table toolbar (TableToolbar and ColumnsMenu, v0.6.0): search, the Filters button and,
+ * for tables, the Columns button at the right edge. `compact` uses the app's own 32px height, for
+ * screens with no room to spare (the Dashboard must still show the top of Needs attention).
+ */
+export function MockTableToolbar({
+  columns = false,
+  compact = false,
+  className,
+}: {
+  columns?: boolean;
+  compact?: boolean;
+  className?: string;
+}) {
+  const tool = `${TOOL} ${compact ? 'h-8' : 'h-9'}`;
+  return (
+    <div className={twMerge('flex items-center gap-2', className)}>
+      <div className={`${tool} w-[220px] border-input bg-background px-3 text-muted-foreground`}>
+        <SearchIcon className="size-4" />
+        Search…
+      </div>
+      <div className={`${tool} border-border bg-background px-3 font-medium shadow-xs`}>
+        <ListFilterIcon className="size-4" />
+        Filters
+      </div>
+      {columns && (
+        <div className={`${tool} ml-auto border-border bg-background px-3 font-medium shadow-xs`}>
+          <Columns3Icon className="size-4" />
+          Columns
+        </div>
+      )}
+    </div>
+  );
 }
 
 /** Page title and description as the app's PageHeader shows them, slightly larger for legibility. */

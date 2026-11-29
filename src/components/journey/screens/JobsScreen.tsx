@@ -4,7 +4,16 @@ import type { ReactNode } from 'react';
 import { jobs, runLog, VERIFICATION_LABEL } from '../mockData';
 import { segment } from '../timeline';
 import type { Fit, ScreenProps, Verification } from '../types';
-import { MockBadge, MockButton, MockPageHeader, Reveal, usePhase, useVisibility, type BadgeTone } from '../ui';
+import {
+  MockBadge,
+  MockButton,
+  MockPageHeader,
+  MockTableToolbar,
+  Reveal,
+  usePhase,
+  useVisibility,
+  type BadgeTone,
+} from '../ui';
 
 // Phases within the step: 0–0.15 Find jobs is pressed, 0.15–0.45 the run log streams in (lines by
 // 0.4, then the panel steps aside), 0.45–0.85 the rows appear, 0.85–1 link badges and fit marks pop
@@ -57,18 +66,14 @@ export function JobsScreen({ progress }: ScreenProps) {
           </MockButton>
         }
       />
-      <div className="mb-3 flex items-center justify-between">
-        <div className="flex h-9 w-[260px] items-center gap-2 rounded-md border border-input bg-background px-3 text-[14px] text-muted-foreground dark:bg-input/30">
-          <SearchIcon className="size-4" />
-          Search…
-        </div>
-        <motion.span
-          className="text-[14px] text-muted-foreground tabular-nums"
-          style={{ opacity: countOpacity, visibility: useVisibility(countOpacity) }}
-        >
-          {countLabel}
-        </motion.span>
-      </div>
+      <MockTableToolbar columns className="mb-2" />
+      {/* Below the toolbar, as in the app; hidden, it still holds its line so the table never moves. */}
+      <motion.span
+        className="mb-3 text-[14px] leading-5 text-muted-foreground tabular-nums"
+        style={{ opacity: countOpacity, visibility: useVisibility(countOpacity) }}
+      >
+        {countLabel}
+      </motion.span>
 
       <div className="relative overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm">
         <div className={`${COLUMNS} h-11 border-b border-border text-[14px] font-medium text-muted-foreground`}>

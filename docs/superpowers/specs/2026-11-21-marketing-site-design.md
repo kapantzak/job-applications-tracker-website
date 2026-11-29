@@ -126,6 +126,14 @@ For this visitor, the pitch is **"no agent setup"** (decision 11). It is not "ze
 35. The skill audits and reports numbered findings with evidence; nothing is changed until the user approves the findings.
 36. The skill ships a read-only `audit.sh` that gathers the version, commit, README, video and poster facts, so every audit starts from the same evidence.
 
+### v0.6.0 update (2026-11-29)
+
+37. Fact baseline moves to npm `0.6.0` (tag `v0.6.0`). Replace the demo video and poster with the app's `docs/video/` files at `v0.6.0` (app commit 1bb9109), byte for byte.
+38. Marketing covers: keep the frame times and all three crops, and regenerate the kit. The cut right edge of the Jobs and Dashboard shots is the cover's intended bleed (`scripts/marketing/cover.html`), not a crop fault; an earlier audit finding said otherwise and was withdrawn.
+39. Journey mock toolbars follow v0.6.0: Jobs and Applications show Search, an outline "Filters" button and a "Columns" button on the right (the per-column filter chips are removed); the Dashboard shows Search and "Filters" above the tiles. The sidebar stays as is.
+40. Step 5 line: "The Dashboard counts what is in progress, shows how far applications get and where they stopped, and lists what needs your attention. Filter it like your applications, and click a number or a branch to see the applications behind it."
+41. The Dashboard mock's toolbar uses the app's 32 px control height and the gaps below it and below the tiles shrink to 12 px, so the "Needs attention" title stays in view (decision 27). Jobs and Applications keep the mock's 36 px controls.
+
 ## Page structure
 
 ```
