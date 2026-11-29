@@ -153,7 +153,7 @@ function Box({ t, className = '', children }: { t: MotionValue<number>; classNam
   const focus = useTransform(t, (v) => (v <= 0 || v >= 1 ? 0 : Math.min(1, v * 8, (1 - v) * 8)));
   return (
     <div
-      className={`relative flex h-10 items-center gap-2 rounded-md border border-input bg-background px-3 text-[15px] dark:bg-input/30 ${className}`}
+      className={`relative flex h-10 items-center gap-2 rounded-md border border-input bg-input/30 px-3 text-[15px] ${className}`}
     >
       {children}
       <motion.span
