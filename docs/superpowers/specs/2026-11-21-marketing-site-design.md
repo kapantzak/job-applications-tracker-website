@@ -119,6 +119,13 @@ For this visitor, the pitch is **"no agent setup"** (decision 11). It is not "ze
 31. The hero shows a second button, "npm" with an external-link icon, beside "View on GitHub", linking to the npm package page. It shows no version: a build-time "latest" version label was tried and dropped at the user's request.
 32. The footer credits the author's website next to the brand: "Made by kapantzakis.gr", linking to https://kapantzakis.gr.
 
+### Keeping the site current with the app (2026-11-29)
+
+33. "Update the website to the latest app changes" targets the tag of the npm `latest` release, not the head of the app's default branch (`main`; the app has no `master`). Commits on `main` after that tag are reported as unreleased and stay off the site, because `npx job-applications-tracker` installs the npm release. Decision 26 stands.
+34. The procedure lives in the repo skill `.agents/skills/syncing-site-with-app/`, with `.claude/skills` as a relative symlink to `../.agents/skills`.
+35. The skill audits and reports numbered findings with evidence; nothing is changed until the user approves the findings.
+36. The skill ships a read-only `audit.sh` that gathers the version, commit, README, video and poster facts, so every audit starts from the same evidence.
+
 ## Page structure
 
 ```
