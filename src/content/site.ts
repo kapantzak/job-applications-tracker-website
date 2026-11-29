@@ -1,5 +1,5 @@
 // All page copy, commands and links. Every factual claim must trace to the app README of npm
-// 0.3.0 (tag v0.3.0) and describe that version; tests/unit/copy-guard.test.ts enforces the banned phrases.
+// 0.6.0 (tag v0.6.0) and describe that version; tests/unit/copy-guard.test.ts enforces the banned phrases.
 
 export type StepId = 'cv' | 'jobs' | 'apply' | 'review' | 'dashboard';
 export interface JourneyStep {
@@ -59,7 +59,7 @@ export const journeySteps: JourneyStep[] = [
   {
     id: 'dashboard',
     title: 'See where everything stands',
-    line: 'The Dashboard counts what is in progress, shows how far applications get and where they stopped, and lists what needs your attention.',
+    line: 'The Dashboard counts what is in progress, shows how far applications get and where they stopped, and lists what needs your attention. Filter it like your applications, and click a number or a branch to see the applications behind it.',
   },
 ];
 

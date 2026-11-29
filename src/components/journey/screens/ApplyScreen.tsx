@@ -1,4 +1,4 @@
-import { CalendarClockIcon, CheckIcon, ChevronDownIcon, ListFilterIcon, MailIcon, PlusIcon, SearchIcon } from 'lucide-react';
+import { CalendarClockIcon, CheckIcon, ChevronDownIcon, MailIcon, PlusIcon } from 'lucide-react';
 import { easeInOut, motion, useTransform, type MotionValue } from 'motion/react';
 import type { ReactNode } from 'react';
 import { applications, applyTimeCue, newApplication, STATUS_LABEL } from '../mockData';
@@ -9,6 +9,7 @@ import {
   MockButton,
   MockPageHeader,
   MockPointer,
+  MockTableToolbar,
   Reveal,
   STATUS_FILL,
   usePhase,
@@ -76,21 +77,7 @@ export function ApplyScreen({ progress }: ScreenProps) {
           </>
         }
       />
-      <div className="mb-4 flex items-center gap-2">
-        <div className="flex h-9 w-[220px] items-center gap-2 rounded-md border border-input bg-background px-3 text-[14px] text-muted-foreground dark:bg-input/30">
-          <SearchIcon className="size-4" />
-          Search…
-        </div>
-        {['Company', 'Role', 'Status', 'Applied from'].map((label) => (
-          <span
-            key={label}
-            className="flex h-9 items-center gap-1.5 rounded-md border border-dashed border-border px-3 text-[14px] font-medium"
-          >
-            <ListFilterIcon className="size-4 text-muted-foreground" />
-            {label}
-          </span>
-        ))}
-      </div>
+      <MockTableToolbar columns className="mb-4" />
 
       <div className="rounded-xl border border-border bg-card text-card-foreground shadow-sm">
         <div className={`${COLUMNS} h-11 text-[14px] font-medium text-muted-foreground`}>

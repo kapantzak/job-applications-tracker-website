@@ -12,7 +12,7 @@ import { easeInOut, easeOut, motion, useMotionTemplate, useTransform, type Motio
 import { useId, type ReactNode } from 'react';
 import { segment } from '../timeline';
 import { dashboard, JOURNEY_STOPS, STATUS_LABEL, type FunnelStage, type JourneyStage, type JourneyStop } from '../mockData';
-import { MockButton, MockPageHeader, Reveal, usePhase, useVisibility } from '../ui';
+import { MockButton, MockPageHeader, MockTableToolbar, Reveal, usePhase, useVisibility } from '../ui';
 import type { ScreenProps } from '../types';
 
 // Phases within the step: 0.04–0.54 the tiles count up one after another; 0.14–0.84 the journey
@@ -44,7 +44,9 @@ export function DashboardScreen({ progress }: ScreenProps) {
         description="How this profile's applications are doing."
         actions={<HeaderActions />}
       />
-      <div className="mb-4 grid shrink-0 grid-cols-5 gap-3">
+      {/* Tighter gaps than other screens keep the top of Needs attention in view (decision 41). */}
+      <MockTableToolbar compact className="mb-3" />
+      <div className="mb-3 grid shrink-0 grid-cols-5 gap-3">
         {dashboard.tiles.map((tile, i) => (
           <Tile
             key={tile.label}
@@ -131,7 +133,7 @@ function Tile({
 }
 
 // --- Journey graph -------------------------------------------------------------------------------
-// A simplified copy of the app's JourneyCard (src/ui/components/dashboard/JourneyCard.tsx, v0.3.0):
+// A simplified copy of the app's JourneyCard (src/ui/components/dashboard/JourneyCard.tsx, v0.6.0):
 // stage bars sized by count, ribbons to the next stage, and the stops branching off below each
 // stage. Geometry is in viewBox units, equal to px in the 1040 px window; text is larger than the
 // app's so it stays readable when the window is scaled down.
