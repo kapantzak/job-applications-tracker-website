@@ -14,12 +14,14 @@ export const RUN_GLOBAL = 'jobtrack';
 
 const REPO = 'https://github.com/kapantzak/job-applications-tracker';
 
-export const LINKS: { github: string; npm: string; readme: string; license: string; website: string } = {
+export const LINKS: { github: string; npm: string; readme: string; license: string; website: string; demo: string } = {
   github: REPO,
   npm: 'https://www.npmjs.com/package/job-applications-tracker',
   readme: `${REPO}#readme`,
   license: `${REPO}/blob/main/LICENSE`,
   website: 'https://kapantzakis.gr',
+  // The app's browse-only demo, downloaded into public/demo/ at build time (scripts/demo/fetch.mjs).
+  demo: '/demo/',
 };
 
 export const meta: { title: string; description: string } = {
@@ -120,8 +122,8 @@ export const sections: {
     startsOn: string;
   };
   faq: { title: string };
-  header: { github: string };
-  hero: { github: string; npm: string; requirements: string };
+  header: { github: string; demo: string };
+  hero: { github: string; npm: string; requirements: string; demo: string };
   footer: { github: string; npm: string; readme: string; license: string; madeBy: string; website: string };
 } = {
   brand: 'Job Applications Tracker',
@@ -147,8 +149,8 @@ export const sections: {
       'The app starts on http://127.0.0.1:4173 (or the next free port) and opens your browser.',
   },
   faq: { title: 'Questions' },
-  header: { github: 'GitHub' },
-  hero: { github: 'View on GitHub', npm: 'npm', requirements: 'Requires Node 22 or newer.' },
+  header: { github: 'GitHub', demo: 'Live demo' },
+  hero: { github: 'View on GitHub', npm: 'npm', requirements: 'Requires Node 22 or newer.', demo: 'Try the live demo' },
   footer: {
     github: 'GitHub',
     npm: 'npm',
