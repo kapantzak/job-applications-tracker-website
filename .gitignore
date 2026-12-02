@@ -7,3 +7,6 @@ test-results/
 playwright-report/
 .vercel
 .env*
+# Downloaded at build time by scripts/demo/fetch.mjs.
+public/demo/
+public/.demo-staging/

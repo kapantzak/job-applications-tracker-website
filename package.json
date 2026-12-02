@@ -6,8 +6,9 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/demo/fetch.mjs --optional && astro dev",
+    "build": "node scripts/demo/fetch.mjs && astro build",
+    "demo": "node scripts/demo/fetch.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",

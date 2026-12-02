@@ -9,12 +9,21 @@ import Icon from './Icon.astro';
       <img src="/favicon.svg" alt="" width="28" height="28" class="size-7 shrink-0" />
       <span class="truncate">{sections.brand}</span>
     </a>
-    <a
-      href={LINKS.github}
-      class="inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-    >
-      <Icon name="github" class="size-4" />
-      {sections.header.github}
-    </a>
+    <nav aria-label="Site" class="flex shrink-0 items-center gap-1">
+      {/* Hidden on phones, where it truncates the brand; the hero button links to the demo there. */}
+      <a
+        href={LINKS.demo}
+        class="hidden items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+      >
+        {sections.header.demo}
+      </a>
+      <a
+        href={LINKS.github}
+        class="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      >
+        <Icon name="github" class="size-4" />
+        {sections.header.github}
+      </a>
+    </nav>
   </div>
 </header>
